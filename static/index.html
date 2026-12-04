@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambit</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span id="brandMark"></span>Gambit</div>
+  <div class="spacer"></div>
+  <label class="lvl">Strength
+    <select id="level" aria-label="Engine strength">
+      <option value="1">Beginner</option><option value="2">Casual</option><option value="3" selected>Club</option><option value="4">Strong</option><option value="5">Maximum</option>
+    </select></label>
+  <button class="btn2" id="newGame">New game</button>
+</header>
+<main class="stage">
+  <div class="evalbar" id="evalbar" title="Evaluation from White's side"><div class="fill" id="evalFill"></div><span class="num" id="evalText">0.0</span></div>
+  <div class="boardwrap">
+    <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+    <svg class="arrows" id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+    <div class="promo" id="promo" hidden></div>
+  </div>
+  <aside class="panel">
+    <div class="player" id="pTop"></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="moves" id="moves" aria-label="Moves"></div>
+    <div class="nav">
+      <button class="iconbtn" data-nav="start" title="First position"></button>
+      <button class="iconbtn" data-nav="back" title="Previous move (Left arrow)"></button>
+      <button class="iconbtn" data-nav="fwd" title="Next move (Right arrow)"></button>
+      <button class="iconbtn" data-nav="end" title="Current position"></button>
+      <span class="navsp"></span>
+      <button class="btn2 small" id="hintBtn" title="Show the engine's suggestion (H)">Hint</button>
+      <button class="btn2 small" id="undoBtn" title="Take back your last move (Ctrl+Z)">Undo</button>
+      <button class="iconbtn" id="flipBtn" title="Flip the board (F)"></button>
+    </div>
+    <div class="analysis" id="analysis"></div>
+    <div class="player" id="pBottom"></div>
+    <details class="more">
+      <summary>Position and export</summary>
+      <div class="morebody">
+        <label for="fenIn">Start from a position (FEN)</label>
+        <div class="row"><input id="fenIn" spellcheck="false" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"><button class="btn2 small" id="fenLoad">Load</button></div>
+        <div class="row"><button class="btn2 small" id="copyPgn">Copy PGN</button><button class="btn2 small" id="copyFen">Copy FEN</button></div>
+      </div>
+    </details>
+  </aside>
+</main>
+<div class="dialog" id="newDialog" hidden role="dialog" aria-label="New game">
+  <div class="card">
+    <h2>New game</h2>
+    <p>Choose your side. Gambit plays the other.</p>
+    <div class="sides"><button class="side" data-side="w"></button><button class="side" data-side="r"></button><button class="side" data-side="b"></button></div>
+    <button class="link" id="newCancel">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/engine.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
