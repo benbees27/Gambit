@@ -145,7 +145,7 @@ function renderPlayers() {
 }
 function renderMoves() {
   const el = $("#moves"), cur = S.view ?? S.moves.length;
-  if (!S.sans.length) { el.innerHTML = `<div class="empty">${humanToMove() ? "Your move" : "Gambit moves first"}</div>`; return; }
+  if (!S.sans.length) { el.innerHTML = `<div class="empty">${humanToMove() ? "No moves yet" : "Gambit moves first"}</div>`; return; }
   const startBlack = S.start.split(" ")[1] === "b", fullStart = +S.start.split(" ")[5] || 1;
   let html = "", ply = 0, n = fullStart;
   if (startBlack) { html += `<span class="no">${n}.</span><span class="no" style="text-align:left">…</span><button data-ply="1" class="${cur === 1 ? "on" : ""}">${esc(S.sans[0])}</button>`; ply = 1; n++; }
